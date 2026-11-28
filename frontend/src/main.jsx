@@ -9,6 +9,7 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { I18nProvider } from './lib/i18n.jsx';
 import { ToastProvider } from './components/Toast.jsx';
 import { IS_NATIVE, APP_VERSION } from './lib/config.js';
+import { setCanonical } from './lib/canonical.js';
 
 // Optional error monitoring: only loaded when a DSN is configured.
 const dsn = import.meta.env.VITE_SENTRY_DSN;
@@ -23,6 +24,8 @@ if (dsn) {
 if (import.meta.env.PROD && !IS_NATIVE && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
+
+setCanonical();
 
 createRoot(document.getElementById('root')).render(
     <ErrorBoundary>
