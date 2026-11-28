@@ -57,6 +57,42 @@
           "value": "no-cache"
         }
       ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://lputv.vercel.app/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/privacy",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://lputv.vercel.app/privacy>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/terms",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://lputv.vercel.app/terms>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/safety",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://lputv.vercel.app/safety>; rel=\"canonical\""
+        }
+      ]
     }
   ]
 }
