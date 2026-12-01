@@ -6,6 +6,9 @@ import { api } from '../lib/api.js';
 import { deviceId, getRef, onboarded, setOnboarded } from '../lib/session.js';
 import { APP_VERSION } from '../lib/config.js';
 import { renderGoogleButton } from '../lib/google.js';
+
+// Google sign-in is hidden for now. Flip to true to show it again.
+const GOOGLE_LOGIN_VISIBLE = false;
 import { Rich } from '../lib/i18n.jsx';
 import { useI18n } from '../lib/i18n-context.js';
 
@@ -212,7 +215,7 @@ export default function Landing({ config, onAuthed }) {
                             </div>
                         )}
 
-                        {config?.googleClientId && (
+                        {GOOGLE_LOGIN_VISIBLE && config?.googleClientId && (
                             <div className="google-row">
                                 <div ref={googleRef} className="google-btn" />
                                 <p className="google-hint">{t('landing.googleHint')}</p>
